@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Q-Sentinel · Learn BB84</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/common.css"><link rel="stylesheet" href="/static/css/learn.css"><link rel="stylesheet" href="/static/css/access.css"><link rel="icon" href="/static/assets/q-sentinel.svg" type="image/svg+xml"></head><body id="top"><header><div class="hd"><a class="brand" href="/" aria-label="Q-Sentinel home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#1B2A41" stroke-width="2.4"/><ellipse cx="17" cy="17" rx="15" ry="5.2" fill="none" stroke="#2F5BEA" stroke-width="1.3" transform="rotate(-28 17 17)"/><path d="M21 21l7 7" stroke="#1B2A41" stroke-width="2.8" stroke-linecap="round"/><circle cx="29" cy="9" r="2.6" fill="#F2C14E" stroke="#1B2A41"/></svg>Q-Sentinel</a><button class="mb" aria-expanded="false" aria-controls="nv">Menu</button><!-- notebook-nav --></div></header><main class="wrap">
+  <section class="lesson-hero">
+    <p class="k">06 / Field guide · Project 14</p>
+    <h1>BB84 in <mark>four moves.</mark></h1>
+    <p class="lead">Follow a qubit from preparation to public verification. The exercises on this page are illustrative. The Circuit Lab and Simulator run real Qiskit Aer experiments.</p>
+    <div class="qs-site-links"><a class="btn" href="/circuit-lab">Open Circuit Lab →</a><a class="btn s" href="/simulator">Run a simulation</a></div>
+    <div class="lesson-progress"><label class="k" for="lesson-progress">Lesson progress</label><progress id="lesson-progress" max="4" value="0"></progress><output id="progress-caption" role="status">0 of 4 lessons practiced</output></div>
+  </section>
+  <nav class="lesson-links" aria-label="Lesson index"><a href="#prepare">01 Prepare</a><a href="#measure">02 Measure</a><a href="#sift">03 Sift</a><a href="#verify-lesson">04 Verify</a><a href="#glossary">Glossary</a></nav><section class="lesson" id="prepare"><p class="k">Move 01 / Prepare</p><h2>Choose a bit and a basis.</h2>
+    <div class="lesson-grid"><div><p>A classical bit has value 0 or 1. A qubit may be in a <em>superposition</em> of computational basis states, with amplitudes that determine measurement probabilities. In Z, Alice uses |0⟩ and |1⟩. In X, she uses |+⟩ and |−⟩.</p><p>The X gate flips |0⟩ to |1⟩. The Hadamard gate H maps |0⟩ to |+⟩ and |1⟩ to |−⟩. Alice picks a basis independently for each signal.</p></div>
+      <div class="exercise"><h3>Select a BB84 state</h3><button class="btn s" data-state="Z0" aria-pressed="false">Z · 0</button><button class="btn s" data-state="Z1" aria-pressed="false">Z · 1</button><button class="btn s" data-state="X0" aria-pressed="false">X · 0</button><button class="btn s" data-state="X1" aria-pressed="false">X · 1</button><output id="prepared-state" role="status">Choose a bit and basis.</output><svg class="study-axis" viewBox="0 0 260 128" role="img" aria-label="BB84 X and Z axes"><path d="M130 10V118M30 64H230" stroke="#1B2A41" fill="none"/><circle id="study-dot" cx="130" cy="18" r="7" fill="#F2C14E" stroke="#1B2A41"/><g fill="#1B2A41" font-size="12" font-family="monospace"><text x="143" y="18">|0⟩</text><text x="143" y="117">|1⟩</text><text x="230" y="58">|+⟩</text><text x="2" y="58">|−⟩</text></g></svg><a id="lesson-circuit" href="/circuit-lab">Open this state in Circuit Lab →</a></div></div>
+  </section>
+  <section class="lesson" id="measure"><p class="k">Move 02 / Measure</p><h2>Measurement chooses an outcome.</h2>
+    <div class="lesson-grid"><div><p>In the matching basis, an ideal measurement recovers Alice’s bit. In the other basis, each outcome has probability ½. The no-cloning theorem rules out a perfect general copy of an unknown qubit. An intercept-resend Eve measures first and sends a fresh preparation, which can disturb the information Bob needs.</p></div>
+      <div class="exercise"><h3>Compare bases for Alice’s bit 0</h3><label>Alice <select id="measure-source"><option>Z</option><option>X</option></select></label><label>Bob <select id="measure-bob"><option>Z</option><option>X</option></select></label><label><input id="measure-eve" type="checkbox"> Eve measures in the basis opposite Alice’s</label><label>Outcome 0 <meter id="prob-zero" min="0" max="100" value="100"></meter></label><label>Outcome 1 <meter id="prob-one" min="0" max="100" value="0"></meter></label><output id="measure-output" role="status">P(0) = 100% · P(1) = 0%</output></div></div>
+  </section>
+  <section class="lesson" id="sift"><p class="k">Move 03 / Sift</p><h2>Keep matching positions.</h2>
+    <div class="lesson-grid"><div><p>Alice and Bob announce their bases and discard positions where the choices differ. They keep the original order of the matching positions. In repeated runs the matching fraction fluctuates around one half.</p><p>In this exercise, both participants’ bases are shown in the order Alice / Bob. Bits are illustrative.</p></div>
+      <div class="exercise"><h3>Compare the four signals</h3><div class="sift-grid">
+        <div class="signal"><small>01 · Z / X</small><button class="btn s" data-sift="0" data-keep="true">Keep</button><button class="btn s" data-sift="0" data-keep="false">Discard</button></div>
+        <div class="signal"><small>02 · X / X</small><button class="btn s" data-sift="1" data-keep="true">Keep</button><button class="btn s" data-sift="1" data-keep="false">Discard</button></div>
+        <div class="signal"><small>03 · X / Z</small><button class="btn s" data-sift="2" data-keep="true">Keep</button><button class="btn s" data-sift="2" data-keep="false">Discard</button></div>
+        <div class="signal"><small>04 · Z / Z</small><button class="btn s" data-sift="3" data-keep="true">Keep</button><button class="btn s" data-sift="3" data-keep="false">Discard</button></div>
+      </div><output id="sift-output" role="status">Sifted bits: —</output></div></div>
+  </section>
+  <section class="lesson" id="verify-lesson"><p class="k">Move 04 / Verify</p><h2>Disclose a sample, then remove it.</h2>
+    <div class="lesson-grid"><div><p>Divide sample mismatches by disclosed positions to get sample QBER. The illustrative threshold is 11%, inclusive for abort. A sample can miss disturbance. With an empty sample or no undisclosed bits left, this exercise is inconclusive.</p><p>Hardware noise also creates disturbance. Depolarization reduces state purity after gates. Readout noise can record the opposite bit during measurement. QBER alone cannot identify the cause.</p></div>
+      <div class="exercise"><h3>Choose disclosed positions</h3><div id="sample-list">
+        <label><input type="checkbox" value="0"> 1</label><label><input type="checkbox" value="1"> 2</label><label><input type="checkbox" value="2"> 3</label>
+        <label><input type="checkbox" value="3"> 4</label><label><input type="checkbox" value="4"> 5</label><label><input type="checkbox" value="5"> 6</label></div>
+        <button class="btn" id="verify">Compare sample</button><output id="verify-output" role="status">Awaiting a sample.</output></div></div>
+  </section>
+  <section class="lesson"><p class="k">Knowledge check</p><h2>Read the notebook back.</h2>
+    <div class="lesson-grid"><div><p>Classical XOR can encrypt and recover text using matching, undisclosed pad bits. A one-time pad consumes one fresh bit per message bit. Real quantum key distribution also requires an authenticated classical channel and appropriate security analysis, along with reconciliation and privacy amplification.</p><p><a href="/encryption-lab">See the XOR exercise in Encryption Lab →</a></p></div>
+      <form class="exercise" id="quiz"><fieldset><legend>Which positions survive sifting?</legend><label><input required type="radio" name="basis" value="same"> Matching bases</label><label><input type="radio" name="basis" value="diff"> Different bases</label></fieldset>
+      <fieldset><legend>What can elevated QBER indicate?</legend><label><input required type="radio" name="qber" value="disturbance"> Disturbance</label><label><input type="radio" name="qber" value="eve"> Eve’s identity</label></fieldset>
+      <fieldset><legend>How often should a pad bit encrypt a message bit?</legend><label><input required type="radio" name="pad" value="once"> Once</label><label><input type="radio" name="pad" value="repeat"> As often as needed</label></fieldset>
+      <button class="btn" type="submit">Check answers</button><output id="quiz-output" role="status"></output></form></div>
+  </section>
+<section class="lesson" id="glossary"><p class="k">Field glossary</p><h2>Twelve terms to keep.</h2><dl class="glossary">
+<div><dt>Qubit</dt><dd>A two-state quantum system whose amplitudes determine measurement probabilities.</dd></div>
+<div><dt>Superposition</dt><dd>A linear combination of basis states with complex amplitudes.</dd></div>
+<div><dt>Computational basis</dt><dd>The Z-basis pair |0⟩ and |1⟩.</dd></div>
+<div><dt>Hadamard gate</dt><dd>H maps |0⟩ and |1⟩ to |+⟩ and |−⟩, and reverses that transformation.</dd></div>
+<div><dt>Quantum measurement</dt><dd>Produces a classical outcome with probabilities determined by the state and the measurement basis.</dd></div>
+<div><dt>Basis sifting</dt><dd>Retaining only positions where Alice and Bob used matching bases.</dd></div>
+<div><dt>Intercept-resend</dt><dd>Eve measures the signal and sends Bob a replacement state based on her outcome.</dd></div>
+<div><dt>No-cloning theorem</dt><dd>No universal operation makes a perfect copy of an arbitrary unknown quantum state.</dd></div>
+<div><dt>QBER</dt><dd>Quantum bit error rate. The public estimate is sample mismatches divided by disclosed positions.</dd></div>
+<div><dt>Depolarizing noise</dt><dd>An error model that mixes the state toward the maximally mixed state.</dd></div>
+<div><dt>Readout error</dt><dd>The recorded bit differs from the actual measurement outcome.</dd></div>
+<div><dt>One-time pad</dt><dd>Classical XOR with independent secret bits as long as the message, used only once.</dd></div>
+</dl><a href="/simulator?mode=eve">Explore interception in the Simulator →</a></section></main>
+<!-- notebook-footer -->
+<div id="toast" role="status"></div><script type="module" src="/static/js/learn.js"></script></body></html>

@@ -1,0 +1,3 @@
+# Install after the pinned web runtime. The suites import these two test tools.
+pytest==9.2.0
+httpx==0.29.0

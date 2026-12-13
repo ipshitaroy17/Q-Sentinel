@@ -1,0 +1,7 @@
+# Direct runtime versions used for the Day 12 Windows verification.
+qiskit==2.6.3
+qiskit-aer==0.18.4
+numpy==2.5.5
+fastapi==0.168.0
+pydantic==2.14.4
+uvicorn==0.56.0

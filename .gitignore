@@ -1,0 +1,86 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+env/
+
+# Test, type-checker, and editor caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Temporary work and operating-system files
+.tmp/
+tmp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local browser profiles and server logs. Keep curated screenshots and reports.
+.browser-profile/
+.playwright/
+playwright-report/
+test-results/
+*.log
+*.tmp
+
+# Keep the internship PDFs locally until public redistribution is approved.
+/references/*.pdf
+
+# Private local reference material and redundant design copies
+/references/
+/design-references/
+/.streamlit/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Reproducible teaching data, browser evidence, and benchmark checkpoints
+/outputs/*
+!/outputs/day8/
+/outputs/day8/*
+!/outputs/day8/benchmark_config.json
+!/outputs/day8/combined_mean_qber.png
+!/outputs/day8/combined_mean_qber.svg
+!/outputs/day8/combined_summary.csv
+!/outputs/day8/day8_results.json
+!/outputs/day8/interception_abort_frequency.png
+!/outputs/day8/interception_abort_frequency.svg
+!/outputs/day8/interception_mean_qber.png
+!/outputs/day8/interception_mean_qber.svg
+!/outputs/day8/interception_summary.csv
+!/outputs/day8/noise_abort_frequency.png
+!/outputs/day8/noise_abort_frequency.svg
+!/outputs/day8/noise_mean_qber.png
+!/outputs/day8/noise_mean_qber.svg
+!/outputs/day8/noise_summary.csv
+!/outputs/day8/performance_summary.csv
+!/outputs/day8/qber_distributions.png
+!/outputs/day8/qber_distributions.svg
+!/outputs/day8/raw_trials.csv
+!/outputs/day8/sample_size_abort_frequency.png
+!/outputs/day8/sample_size_abort_frequency.svg
+!/outputs/day8/sample_size_estimation_error.png
+!/outputs/day8/sample_size_estimation_error.svg
+!/outputs/day8/sample_size_summary.csv
+!/outputs/day8/sample_size_trials.csv
+!/outputs/day8/summary_statistics.csv
+!/outputs/day8/transmission_bit_counts.png
+!/outputs/day8/transmission_bit_counts.svg
+!/outputs/day8/transmission_runtime.png
+!/outputs/day8/transmission_runtime.svg
+!/outputs/day12/
+/outputs/day12/*
+!/outputs/day12/screenshots/
+/outputs/day12/screenshots/*
+!/outputs/day12/screenshots/01-home-desktop.png

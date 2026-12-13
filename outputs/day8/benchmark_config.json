@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "root_seed": 80108,
+    "conditions": [
+      {
+        "name": "A0",
+        "group": "interception",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "A25",
+        "group": "interception",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.25,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "A50",
+        "group": "interception",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.5,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "A75",
+        "group": "interception",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.75,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "A100",
+        "group": "interception",
+        "signals": 512,
+        "trials": 20,
+        "interception": 1.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": [
+          8,
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      {
+        "name": "B0",
+        "group": "noise",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "B1",
+        "group": "noise",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.01,
+          "readout_flip": 0.01
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "B2",
+        "group": "noise",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.02,
+          "readout_flip": 0.02
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "B5",
+        "group": "noise",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.05,
+          "readout_flip": 0.05
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "B10",
+        "group": "noise",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.1,
+          "readout_flip": 0.1
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "B15",
+        "group": "noise",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.15,
+          "readout_flip": 0.15
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "C25",
+        "group": "combined",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.25,
+        "noise": {
+          "gate_depolarizing": 0.02,
+          "readout_flip": 0.02
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "C50",
+        "group": "combined",
+        "signals": 512,
+        "trials": 20,
+        "interception": 0.5,
+        "noise": {
+          "gate_depolarizing": 0.02,
+          "readout_flip": 0.02
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "C100",
+        "group": "combined",
+        "signals": 512,
+        "trials": 20,
+        "interception": 1.0,
+        "noise": {
+          "gate_depolarizing": 0.02,
+          "readout_flip": 0.02
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "D128",
+        "group": "performance",
+        "signals": 128,
+        "trials": 5,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "D256",
+        "group": "performance",
+        "signals": 256,
+        "trials": 5,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "D512",
+        "group": "performance",
+        "signals": 512,
+        "trials": 5,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "D1024",
+        "group": "performance",
+        "signals": 1024,
+        "trials": 5,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      },
+      {
+        "name": "D2048",
+        "group": "performance",
+        "signals": 2048,
+        "trials": 5,
+        "interception": 0.0,
+        "noise": {
+          "gate_depolarizing": 0.0,
+          "readout_flip": 0.0
+        },
+        "verification_fraction": 0.25,
+        "threshold": 0.11,
+        "resample_sizes": []
+      }
+    ]
+  },
+  "environment": {
+    "os": "Windows",
+    "os_release": "11",
+    "architecture": "AMD64",
+    "logical_cpu_count": 12,
+    "python": "3.13.5",
+    "packages": {
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

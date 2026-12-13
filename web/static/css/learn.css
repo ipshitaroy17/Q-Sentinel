@@ -1,0 +1,31 @@
+.lesson-hero{padding:70px 0 38px;border-bottom:var(--bd)}
+.lesson-hero h1{font-size:clamp(58px,10vw,132px);max-width:1000px}
+.lesson-hero .lead{max-width:62ch;font-size:1.2rem;color:var(--mut)}
+.lesson-progress{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.lesson-links{position:static;display:flex;flex-flow:row wrap;padding:8px 0;border-bottom:var(--bd);gap:.35rem}
+.lesson-links a{min-height:44px}
+.study-axis{display:block;max-width:260px;width:100%;margin:.7rem 0}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 1.25rem}
+.glossary>div{padding:.65rem 0;border-top:var(--bd)}
+.glossary dt{font:600 1rem 'Space Grotesk',sans-serif}
+.glossary dd{margin:.2rem 0 0}
+progress{accent-color:var(--grn);height:12px;width:min(100%,250px)}
+.lesson{border-bottom:var(--bd);padding:40px 0}
+.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:16px}
+.exercise{padding:18px;border:var(--bd);background:var(--s2);min-width:0}
+.exercise button{margin:0 .35rem .35rem 0}
+.exercise button[aria-pressed="true"]{background:var(--mus);color:var(--ink)}
+.exercise label{display:block;margin:.45rem 0}
+.exercise meter{display:block;width:100%;height:18px;accent-color:var(--cob)}
+.exercise h3{margin-bottom:.5rem}
+.exercise output{min-height:1.6rem;color:var(--ink)}
+.exercise .btn{padding:7px 12px}
+.exercise .space{margin:.7rem 0}
+.sift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.signal{border:var(--bd);padding:8px 5px;text-align:center;min-width:0}
+.signal small{display:block}
+.signal button{width:100%;margin:.25rem 0 0}
+#sample-list{display:flex;flex-wrap:wrap;gap:.2rem .75rem}
+#quiz legend{font-weight:bold;padding:0 4px}
+#quiz fieldset{margin:.8rem 0}
+@media(max-width:720px){.lesson-grid{grid-template-columns:1fr}.lesson-hero{padding-top:42px}.sift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
