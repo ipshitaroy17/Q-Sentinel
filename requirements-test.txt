@@ -1,3 +1,5 @@
-# Install after the pinned web runtime. The suites import these two test tools.
+# Install after the pinned web runtime.
 pytest==9.2.0
 httpx==0.29.0
+# The benchmark regression records the Matplotlib version in its run manifest.
+matplotlib==3.11.2
