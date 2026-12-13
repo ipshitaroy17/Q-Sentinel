@@ -1,4 +1,4 @@
-import {$,$$,RM,api,reveal,toast} from './common.js';
+import {$,$$,RM,api,reveal} from './common.js';
 const ev=$('#ev');if(ev)ev.onclick=()=>{const on=$('#dg').classList.toggle('eveon');ev.setAttribute('aria-pressed',on);ev.textContent='Eve intercepts: '+(on?'on':'off')};
 function plot(rows){const W=560,H=270,L=44,B=34,X=x=>L+x/100*(W-L-14),Y=y=>H-B-y/30*(H-B-14);let h='';
 for(let y=0;y<=30;y+=10)h+=`<line x1="${L}" x2="${W-14}" y1="${Y(y)}" y2="${Y(y)}" stroke="#1B2A4118"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#5B6578">${y}%</text>`;
@@ -11,19 +11,50 @@ $('#ch').innerHTML=h}
 if(RM)$$('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations());
 
 reveal();
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+if(!reducedMotion.matches && 'IntersectionObserver' in window){
+  const stats=$('.st');
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.intersectionRatio>=.35))return;
+    observer.disconnect();
+    if(reducedMotion.matches)return;
+    const counters=$$('.st .cu').map(final=>{
+      const display=document.createElement('b');
+      display.setAttribute('aria-hidden','true');
+      display.className='stat-count';
+      const digits=Number(final.dataset.d);
+      const suffix=final.textContent.endsWith('%')?'%':'';
+      const format=value=>value.toFixed(digits)+suffix;
+      display.textContent=format(0);
+      final.parentElement.append(display);
+      return {display,final,format,target:Number.parseFloat(final.textContent)};
+    });
+    // Keep the confirmed values in the layout and accessibility tree.
+    stats.classList.add('counting');
+    let start;
+    function step(now){
+      start??=now;
+      const progress=reducedMotion.matches?1:Math.min(1,(now-start)/1800);
+      if(progress===1){
+        stats.classList.remove('counting');
+        counters.forEach(({display})=>display.remove());
+        return;
+      }
+      const eased=1-(1-progress)**3;
+      counters.forEach(({display,format,target})=>display.textContent=format(target*eased));
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  },{threshold:.35});
+  observer.observe(stats);
+}
 try {
  const summary = await api('/api/research/summary');
  const rows = summary.conditions.filter(row => row.group === 'interception');
- const full = rows.find(row => row.interception === 1);
- const values = [summary.transmissions.completed, summary.paired_audits.completed,
-   summary.day9_tests, full?.mean_full_error_simulator_only * 100];
- $$('.cu').forEach((node, i) => {
-   if(Number.isFinite(values[i]))node.textContent = values[i].toFixed(+node.dataset.d);
- });
  if (rows.length === 5) plot(rows);
 } catch {
  const note = document.createElement('p');
  note.className = 'qs-data-status';
- note.textContent = 'Saved Day 8 statistics are unavailable. Restore outputs/day8 to view measured results.';
+ note.textContent = 'The saved Day 8 chart is unavailable. Restore outputs/day8 to view the chart.';
  $('.st').after(note);
 }

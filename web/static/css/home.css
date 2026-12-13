@@ -13,3 +13,6 @@
 .row:hover{padding-left:14px;background:var(--s2)}.row h3{font-size:28px}.row p{margin:0;color:var(--mut)}
 @media(max-width:700px){.row{grid-template-columns:40px 1fr;}.row p{grid-column:2}.row span:last-child{display:none}}
 .find{padding:22px 0;border-top:var(--bd)}.pull{font:italic 400 clamp(26px,3.6vw,40px)/1.2 Fraunces,serif;max-width:24ch}
+.stat-value{display:grid;font-variant-numeric:tabular-nums}
+.stat-value b{grid-area:1/1}
+.st.counting .cu{opacity:0}
